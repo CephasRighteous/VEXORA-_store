@@ -7,7 +7,7 @@
 <section class="products" id="collection"><div class="eyebrow">THE LATEST</div><h2>NEW ARRIVALS</h2><div class="grid" id="grid"><div class="empty">Loading collection…</div></div></section>
 <footer>VEXORA. · Streetwear for your own lane · Prices in ZMW · <a href="admin.html">Admin</a></footer>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script><script>
-const db=window.supabase.createClient("https://ljbncxwswkjxdjsdhwyvb.supabase.co","sb_publishable_ou0NRnJ-v4lLnjGgDdqyfw_RXnnnAkX");
+const db=window.supabase.createClient("https://ljbncxwswkjxdjsdhwyh.supabase.co","sb_publishable_ou0NRnJ-v4lLnjGgDdqyfw_RXnnnAkX");
 const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 async function load(){const el=document.getElementById("grid");const {data,error}=await db.from("products").select("id,name,price,category,image_url,description").eq("active",true).order("created_at",{ascending:false});if(error){el.innerHTML='<div class="empty">Collection temporarily unavailable.</div>';return}if(!data.length){el.innerHTML='<div class="empty">Our first drop is being prepared. Check back soon.</div>';return}el.innerHTML=data.map(p=>`<article class="card"><img src="${esc(p.image_url||"https://images.unsplash.com/photo-1521572163474-6864f9cf17ab?auto=format&fit=crop&w=700&q=80")}" alt="${esc(p.name)}"><div class="info"><strong>${esc(p.name)}</strong><p class="muted">${esc(p.category||"Streetwear")} · K${Number(p.price).toFixed(2)}</p></div><button onclick="alert('Contact the store to order this item.')">ENQUIRE</button></article>`).join("")}load();
 </script></body></html>
